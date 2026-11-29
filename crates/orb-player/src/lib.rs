@@ -1253,3 +1253,6 @@ mod tests {
         assert_eq!(mix_preview(&mut buf, &[], 0), 0);
     }
 }
+
+#[cfg(not(target_arch = "wasm32"))]
+mod ffi;

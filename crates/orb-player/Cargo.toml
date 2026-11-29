@@ -6,7 +6,9 @@ license.workspace = true
 publish.workspace = true
 
 [dependencies]
+rbm = { path = "../rbm" }
 orb-engine = { path = "../orb-engine" }
+rbs = { path = "../rbs" }
 # The lock-free single-producer single-consumer queues between the UI thread and the callback.
 rtrb = "0.4.1"
 # The lock-free snapshot the callback publishes and the UI thread reads.
@@ -70,3 +72,6 @@ rbm = { path = "../rbm" }
 orb-testkit = { path = "../orb-testkit" }
 serde_json = "1"
 sha2 = "0.10"
+
+[lib]
+crate-type = ["rlib", "staticlib"]

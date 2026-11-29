@@ -36,23 +36,3 @@ pub mod tb303;
 mod test_cell;
 pub mod tr808;
 pub mod tr909;
-
-// --- MPC C API ---
-#[unsafe(no_mangle)]
-pub unsafe extern "C" fn orb_engine_create() -> *mut std::ffi::c_void {
-    std::ptr::null_mut()
-}
-
-#[unsafe(no_mangle)]
-pub unsafe extern "C" fn orb_engine_destroy(_engine: *mut std::ffi::c_void) {
-}
-
-#[unsafe(no_mangle)]
-pub unsafe extern "C" fn orb_engine_process(
-    _engine: *mut std::ffi::c_void,
-    _inputs: *const *const f32,
-    _outputs: *mut *mut f32,
-    _num_frames: i32,
-) -> i32 {
-    0
-}

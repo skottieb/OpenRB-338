@@ -1,0 +1,8 @@
+{
+  "name": "ReKlone OpenRB-338",
+  "slug": "openrb",
+  "fourcc": "RkOR",
+  "sources": [
+    "src/OpenRB338_MPC.cpp"
+  ]
+}
