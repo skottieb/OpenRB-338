@@ -12,3 +12,15 @@ crate-type = ["staticlib", "cdylib"]
 orb-engine = { path = "../orb-engine" }
 rbm = { path = "../rbm" }
 rbs = { path = "../rbs" }
+
+# The UI panel (task-337): orb-ui without its standalone window (no eframe, no winit).
+orb-ui = { path = "../orb-ui", default-features = false }
+# The player the panel drives (task-045).
+orb-player = { path = "../orb-player" }
+# The egui context and the window's raw handle.
+egui = "0.37.0"
+raw-window-handle = "0.6.2"
+# egui-baseview for Metal surface rendering
+egui-baseview = "0.9.0"
+# egui_extras for image loading and SVG support
+egui_extras = { version = "0.37.0", features = ["svg"] }
