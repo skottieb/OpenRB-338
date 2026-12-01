@@ -2,7 +2,7 @@ use std::ffi::CStr;
 use std::os::raw::{c_char, c_int, c_void};
 use std::sync::{Arc, OnceLock};
 
-use orb_engine::frame::{Devices, Engine, MAX_FRAMES};
+use orb_engine::frame::{Activation, Devices, Engine, MAX_FRAMES};
 use orb_engine::song::Song;
 use orb_engine::tables::Tables;
 
@@ -15,7 +15,8 @@ pub extern "C" fn orb_engine_create() -> *mut c_void {
 
     let samples = rbm::standard::builtin_samples();
     let devices = Devices::implemented(Some(samples));
-    let engine = Engine::new(tables, devices);
+    let mut engine = Engine::new(tables, devices);
+    engine.activate(Activation::NoneCurrent);
     Box::into_raw(Box::new(engine)) as *mut c_void
 }
 
@@ -52,7 +53,12 @@ pub extern "C" fn orb_engine_load_song(ptr: *mut c_void, path: *const c_char) ->
     };
     match load_song_from_path(path_str) {
         Ok(song) => match engine.load(&song) {
-            Ok(()) => 0,
+            Ok(()) => {
+                engine.activate(Activation::NoneCurrent);
+                engine.relocate();
+                engine.frame.seq.play(&mut engine.frame.devices);
+                0
+            }
             Err(_) => -3,
         },
         Err(()) => -4,
